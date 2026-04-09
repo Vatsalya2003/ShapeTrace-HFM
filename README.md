@@ -14,7 +14,7 @@ ShapeTrace HFM lets users trace geometric shapes on screen with their finger whi
 
 | Home Screen | Tracing (Accurate) | Tracing (Off Path) | Results |
 |---|---|---|---|
-| ![Home](screenshots/home_shape_selection.PNG) | ![Accurate](screenshots/triangle_perfectly.PNG) | ![Off Path](screenshots/triangle_wrong.PNG) | ![Results](screenshots/result_collapsed.PNG) |
+| ![Home](screenshots/home_shape_selection.PNG) | ![Accurate](screenshots/triangle_perfectly.PNG) | ![Off Path](screenshots/tracing_wrong.PNG) | ![Results](screenshots/result_collapsed.PNG) |
 
 A screen recording of the full app demo is included: [demo_ScreenRecording.mov](screenshots/demo_ScreenRecording.mov)
 
