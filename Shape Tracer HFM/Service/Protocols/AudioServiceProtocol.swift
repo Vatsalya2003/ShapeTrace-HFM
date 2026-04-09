@@ -7,11 +7,10 @@
 
 import Foundation
 
-// MARK: - Audio Service Protocol
-// WHY @MainActor: same reasoning as HapticServiceProtocol. AVAudioEngine's
-// control methods (start/stop) must be called from a consistent thread.
-// The render block runs on its own real-time thread internally — that's
-// AVAudioEngine's responsibility, not ours.
+//MARK: Audio Service Protocol
+//Using @MainActor: same reasoning as HapticServiceProtocol. AVAudioEngine's
+//control methods (start/stop) must be called from a consistent thread.
+//The render block runs on its own real-time thread internally, that's AVAudioEngine's res
 
 @MainActor
 protocol AudioServiceProtocol: AnyObject {

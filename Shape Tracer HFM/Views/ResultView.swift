@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-// MARK: - Result View
+// MARK: Result View
 
 struct ResultView: View {
     @Environment(TraceViewModel.self) var viewModel
@@ -21,7 +21,7 @@ struct ResultView: View {
         ScrollView {
             VStack(spacing: 20) {
 
-                // MARK: - Header
+                // MARK: Header
                 VStack(spacing: 8) {
                     Text("Review Your Tracing")
                         .font(.title.weight(.bold))
@@ -44,7 +44,7 @@ struct ResultView: View {
                 }
                 .padding(.top, 32)
 
-                // MARK: - Accuracy Hero
+                // MARK: Accuracy Hero
                 VStack(spacing: 4) {
                     Text("Accuracy")
                         .font(.subheadline)
@@ -68,7 +68,7 @@ struct ResultView: View {
                 .accessibilityHint("Average deviation from the correct path")
                 .accessibilityValue(accuracyQuality)
 
-                // MARK: - Action Buttons
+                // MARK: Action Buttons
                 VStack(spacing: 12) {
                     Button {
                         viewModel.tryAgain()
@@ -98,7 +98,7 @@ struct ResultView: View {
                     .accessibilityHint("Double tap to return to shape selection")
                     .accessibilityValue("Return to home screen")
 
-                    // MARK: - View Metrics Toggle
+                    // MARK: View Metrics Toggle
                     Button {
                         withAnimation(.easeInOut(duration: 0.25)) {
                             showMetrics.toggle()
@@ -117,7 +117,7 @@ struct ResultView: View {
                 }
                 .padding(.horizontal, 20)
 
-                // MARK: - Expandable Metrics List
+                // MARK: Expandable Metrics List
                 if showMetrics {
                     VStack(spacing: 1) {
                         metricRow(
@@ -167,7 +167,7 @@ struct ResultView: View {
         }
     }
 
-    // MARK: - Metric Row
+    // MARK: Metric Row
 
     private func metricRow(
         icon: String,
@@ -199,7 +199,7 @@ struct ResultView: View {
         .accessibilityValue("")
     }
 
-    // MARK: - Quality Labels
+    // MARK: Quality Labels
 
     private var accuracyQuality: String {
         if result.meanAbsoluteDeviation < 10 { return "Excellent" }

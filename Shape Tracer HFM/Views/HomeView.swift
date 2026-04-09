@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-// MARK: - Home View
+// MARK: Home View
 
 struct HomeView: View {
     @Environment(TraceViewModel.self) var viewModel
@@ -17,7 +17,7 @@ struct HomeView: View {
             ScrollView {
                 VStack(spacing: 28) {
 
-                    // MARK: - Header
+                    // MARK: Header
                     VStack(spacing: 6) {
                         Text("R138736 Technical Round")
                             .font(.title2.weight(.bold))
@@ -30,7 +30,7 @@ struct HomeView: View {
                     }
                     .padding(.top, 60)
 
-                    // MARK: - Shape Selection Grid
+                    // MARK: Shape Selection Grid
                     LazyVGrid(columns: [
                         GridItem(.flexible(), spacing: 12),
                         GridItem(.flexible(), spacing: 12)

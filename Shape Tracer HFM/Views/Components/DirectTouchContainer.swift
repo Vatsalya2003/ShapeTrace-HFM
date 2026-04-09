@@ -8,7 +8,7 @@
 import SwiftUI
 
 // MARK: - Direct Touch Container
-// WHY UIViewRepresentable: VoiceOver intercepts single-finger drag gestures
+// Using UIViewRepresentable: VoiceOver intercepts single-finger drag gestures
 // for its own navigation. No SwiftUI modifier reliably prevents this for
 // continuous DragGesture. The UIKit accessibility trait `.allowsDirectInteraction`
 // is the Apple-recommended solution — it tells VoiceOver "pass all touches
@@ -26,7 +26,7 @@ struct DirectTouchContainer<Content: View>: UIViewRepresentable {
     func makeUIView(context: Context) -> DirectTouchUIView {
         let view = DirectTouchUIView()
 
-        // WHY .allowsDirectInteraction: this is the UIKit trait that tells
+        // Using .allowsDirectInteraction: this is the UIKit trait that tells
         // VoiceOver "do not intercept touches on this view." All finger
         // gestures pass through directly to SwiftUI's gesture system.
         // This is the same trait used by Apple's own drawing/music apps.
@@ -63,7 +63,7 @@ struct DirectTouchContainer<Content: View>: UIViewRepresentable {
     }
 }
 
-// WHY a custom UIView subclass: we need to set accessibilityTraits on the
+// Using a custom UIView subclass: we need to set accessibilityTraits on the
 // container itself, not on a child. A plain UIView works — the only purpose
 // is to carry the .allowsDirectInteraction trait.
 class DirectTouchUIView: UIView {

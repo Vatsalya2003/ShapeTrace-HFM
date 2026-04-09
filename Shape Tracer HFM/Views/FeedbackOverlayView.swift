@@ -7,8 +7,8 @@
 
 import SwiftUI
 
-// MARK: - Feedback Overlay View
-// WHY separate overlay: deviation text and progress indicator must not
+// MARK: Feedback Overlay View
+// Using separate overlay: deviation text and progress indicator must not
 // interfere with DragGesture on the canvas. Overlaying with
 // allowsHitTesting(false) lets touches pass through to the canvas.
 
@@ -17,7 +17,7 @@ struct FeedbackOverlayView: View {
     
     var body: some View {
         VStack {
-            // MARK: - Deviation Indicator
+            // MARK: Deviation Indicator
             HStack(spacing: 8) {
                 Circle()
                     .fill(deviationColor)
@@ -38,7 +38,7 @@ struct FeedbackOverlayView: View {
             
             Spacer()
             
-            // MARK: - Progress Bar
+            // MARK: Progress Bar
             ProgressView(value: viewModel.currentProgress)
                 .tint(.white)
                 .padding(.horizontal, 32)
@@ -49,11 +49,11 @@ struct FeedbackOverlayView: View {
         .padding(.top, 16)
         .padding(.bottom, 24)
         .allowsHitTesting(false)
-        // WHY allowsHitTesting(false): overlay is purely visual.
+        //Using allowsHitTesting(false): overlay is purely visual.
         // Without this, it would intercept touches meant for the canvas.
     }
     
-    // MARK: - Computed Properties
+    // MARK: Computed Properties
     
     private var deviationColor: Color {
         let absDeviation = abs(viewModel.currentDeviation)

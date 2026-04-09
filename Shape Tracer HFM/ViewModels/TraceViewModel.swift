@@ -8,7 +8,7 @@
 import SwiftUI
 import os.log
 
-// MARK: - Tracing State
+// MARK: Tracing State
 
 enum TracingState: Equatable {
     case idle
@@ -17,7 +17,7 @@ enum TracingState: Equatable {
     case processingResult
     case showingResult(result: TrialResult)
     
-    // WHY custom Equatable: TrialResult contains arrays (tracePoints),
+    // Using custom Equatable: TrialResult contains arrays (tracePoints),
     // which makes automatic Equatable synthesis expensive. We only need
     // to compare the case, not the associated values, for SwiftUI diffing.
     static func == (lhs: TracingState, rhs: TracingState) -> Bool {
@@ -39,7 +39,7 @@ enum TracingState: Equatable {
 
 // MARK: - Trace ViewModel
 
-// WHY @Observable over ObservableObject: Swift 6 with
+// Using @Observable over ObservableObject: Swift 6 with
 // SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY breaks Combine's
 // @Published re-export from SwiftUI. @Observable (iOS 17+) is the modern
 // replacement — no Combine dependency, finer-grained change tracking
@@ -50,7 +50,7 @@ enum TracingState: Equatable {
 final class TraceViewModel {
 
     // MARK: - Observable State (observed by Views)
-    // WHY no @Published: @Observable tracks all stored properties automatically.
+    // Using no @Published: @Observable tracks all stored properties automatically.
     // private(set) still works — views can read, only the ViewModel can write.
 
     private(set) var state: TracingState = .idle
@@ -70,11 +70,9 @@ final class TraceViewModel {
     private var pathSamples: [CGPoint] = []
     private var lastPosition: CGPoint = .zero
     private var lastTimestamp: TimeInterval = 0
-    private var pendingPoints: [TracePoint] = []
-    private var lastFlushTime: TimeInterval = 0
     private var hitVertices: Set<Int> = []
     
-    // WHY participantID here: in a real study, this would come from a
+    // Using participantID here: in a real study, this would come from a
     // login screen or configuration. For the demo, a default value works.
     // The architecture supports changing it without touching any other code.
     var participantID: String = "demo-participant"
@@ -144,14 +142,12 @@ final class TraceViewModel {
         state = .tracing(shape: shape)
         lastPosition = position
         lastTimestamp = ProcessInfo.processInfo.systemUptime
-        pendingPoints = []
-        lastFlushTime = lastTimestamp
         hitVertices = []
         currentDeviation = 0
         currentProgress = 0
         lastVertexHitIndex = nil
 
-        // WHY set amplitude immediately: audio engine starts with amplitude 0.
+        // Using set amplitude immediately: audio engine starts with amplitude 0.
         // Without this, there's silence until the first fingerMoved processes.
         // Setting it here ensures the tone is audible from the first touch.
         audio.setAmplitude(AudioConstants.onPathAmplitude)
@@ -176,7 +172,7 @@ final class TraceViewModel {
         let speed = GeometryEngine.velocity(from: lastPosition, to: position, deltaTime: deltaTime)
         
         // MARK: Audio — pitch maps to Y position
-        // WHY inverted Y: screen Y increases downward, but humans associate
+        // Using inverted Y: screen Y increases downward, but humans associate
         // "up = high pitch." Inverting creates the natural spatial metaphor.
         let normalizedY = Float(1.0 - position.y / viewSize.height)
         let frequency = AudioConstants.minFrequencyHz +
@@ -198,7 +194,7 @@ final class TraceViewModel {
             vertices: shape.vertices,
             radius: HapticConstants.vertexHitRadiusPoints
         ) {
-            // WHY hitVertices set: prevent re-triggering the same vertex 60 times
+            // Using hitVertices set: prevent re-triggering the same vertex 60 times
             // per second while the finger lingers near a corner. One trigger per
             // vertex per trial — after that, continuous feedback only.
             if !hitVertices.contains(vertexIndex) {
@@ -215,7 +211,7 @@ final class TraceViewModel {
                 )
                 Task { await logging.recordVertexHit(event) }
                 
-                // WHY announcement: VoiceOver users can't see the visual flash.
+                // Using announcement: VoiceOver users can't see the visual flash.
                 // Audio announcement confirms they hit a landmark.
                 let remaining = shape.vertices.count - hitVertices.count
                 let announcement = remaining > 0
@@ -227,7 +223,7 @@ final class TraceViewModel {
                 )
             }
         } else {
-            // WHY deviation-scaled amplitude: on-path = steady moderate volume,
+            // Using deviation-scaled amplitude: on-path = steady moderate volume,
             // off-path = volume rises with distance. Louder = "you're going wrong."
             // This gives the user TWO audio cues: pitch (Y position) and volume (accuracy).
             let amplitude = AudioConstants.onPathAmplitude +
@@ -243,27 +239,13 @@ final class TraceViewModel {
             pathProgress: progress,
             velocity: speed
         )
-        pendingPoints.append(point)
-        
+        Task { await logging.recordPoint(point) }
+
         // MARK: Update published state
         currentDeviation = deviation
         currentProgress = progress
         lastPosition = position
         lastTimestamp = now
-        
-        // MARK: Batch flush to logging actor
-        // WHY batch: 60 actor hops/second is wasteful. Flushing every 100ms
-        // batches ~6 points per hop — 10x fewer context switches.
-        if now - lastFlushTime > 0.1 {
-            let pointsToFlush = pendingPoints
-            pendingPoints = []
-            lastFlushTime = now
-            Task {
-                for point in pointsToFlush {
-                    await logging.recordPoint(point)
-                }
-            }
-        }
     }
     
     func fingerLifted() {
@@ -274,22 +256,14 @@ final class TraceViewModel {
         // Stop feedback immediately — causality principle
         haptic.stopContinuous()
         audio.setAmplitude(0)
-        
-        // Flush remaining buffered points before ending trial
-        let remainingPoints = pendingPoints
-        pendingPoints = []
-        
+
         Task {
-            for point in remainingPoints {
-                await logging.recordPoint(point)
-            }
-            
             do {
                 let result = try await logging.endTrial()
                 state = .showingResult(result: result)
                 logger.info("Trial completed — deviation: \(result.meanAbsoluteDeviation, format: .fixed(precision: 1))pt")
 
-                // WHY announce full summary: BLV users can't read the ResultView
+                // Using announce full summary: BLV users can't read the ResultView
                 // visually. This spoken summary gives them immediate, independent
                 // understanding of their performance — making the research
                 // instrument itself accessible, not just the UI chrome.
@@ -308,7 +282,7 @@ final class TraceViewModel {
         }
     }
     
-    // MARK: - Navigation
+    // MARK: Navigation
     
     func returnToHome() {
         state = .idle
@@ -322,10 +296,10 @@ final class TraceViewModel {
         selectShape(result.shape.type, in: result.shape.boundingRect.size)
     }
     
-    // MARK: - Accessibility Announcements
+    // MARK: Accessibility Announcements
 
     /// Builds a spoken summary of the trial for VoiceOver users.
-    /// WHY a full sentence: individual metric labels ("3.8 pt") mean nothing
+    /// Using a full sentence: individual metric labels ("3.8 pt") mean nothing
     /// without context. A natural sentence ("Your accuracy was 3.8 points,
     /// which is excellent") gives BLV users the same understanding a sighted
     /// user gets from scanning the ResultView at a glance.
@@ -357,7 +331,7 @@ final class TraceViewModel {
         return summary
     }
 
-    // MARK: - Cleanup
+    // MARK: Cleanup
 
     func tearDownEngines() {
         haptic.tearDown()

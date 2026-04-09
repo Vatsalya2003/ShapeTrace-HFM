@@ -8,7 +8,7 @@
 import SwiftUI
 
 // MARK: - Trace Canvas View
-// WHY dual-mode: VoiceOver users interact fundamentally differently.
+// Using dual-mode: VoiceOver users interact fundamentally differently.
 // Without VoiceOver: DragGesture fires directly on touch.
 // With VoiceOver: user must first activate direct touch (double-tap),
 // then finger movements pass through. We detect VoiceOver at runtime
@@ -22,11 +22,11 @@ struct TraceCanvasView: View {
     var body: some View {
         GeometryReader { geometry in
             ZStack {
-                // MARK: - Background
+                // MARK: Background
                 Color.black
                     .ignoresSafeArea()
 
-                // MARK: - Shape Outline
+                // MARK: Shape Outline
                 ShapeOutlineShape(shapeType: shape.type)
                     .stroke(
                         Color.white,
@@ -37,7 +37,7 @@ struct TraceCanvasView: View {
                         )
                     )
 
-                // MARK: - Vertex Markers
+                // MARK: Vertex Markers
                 ForEach(Array(shape.vertices.enumerated()), id: \.offset) { index, vertex in
                     Circle()
                         .fill(Color.yellow)
@@ -46,7 +46,7 @@ struct TraceCanvasView: View {
                         .accessibilityHidden(true)
                 }
 
-                // MARK: - Finger Trace Trail
+                // MARK: Finger Trace Trail
                 TraceLine(points: trailPoints)
                     .stroke(
                         deviationColor,
@@ -54,7 +54,7 @@ struct TraceCanvasView: View {
                     )
                     .accessibilityHidden(true)
 
-                // MARK: - Finger Position Indicator
+                // MARK: Finger Position Indicator
                 if isTracing {
                     Circle()
                         .fill(deviationColor.opacity(0.6))
@@ -79,7 +79,7 @@ struct TraceCanvasView: View {
                         viewModel.fingerLifted()
                     }
             )
-            // WHY no accessibility modifiers here: the parent DirectTouchContainer
+            // Using no accessibility modifiers here: the parent DirectTouchContainer
             // handles VoiceOver with .allowsDirectInteraction trait. That trait
             // passes all touches through, making DragGesture work with VoiceOver ON.
         }
@@ -90,7 +90,7 @@ struct TraceCanvasView: View {
         return false
     }
 
-    // MARK: - Deviation Color
+    // MARK: Deviation Color
 
     private var deviationColor: Color {
         let absDeviation = abs(viewModel.currentDeviation)
@@ -103,7 +103,7 @@ struct TraceCanvasView: View {
     }
 }
 
-// MARK: - Trace Line Shape
+// MARK: Trace Line Shape
 
 private struct TraceLine: Shape {
     let points: [CGPoint]

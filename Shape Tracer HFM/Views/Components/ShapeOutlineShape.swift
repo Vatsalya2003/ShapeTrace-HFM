@@ -7,8 +7,8 @@
 
 import SwiftUI
 
-// MARK: - Shape Outline
-// WHY custom Shape: the visual outline must use the exact same geometry
+// MARK: Shape Outline
+// Using custom Shape: the visual outline must use the exact same geometry
 // as PathSampler and GeometryEngine. Using SwiftUI's built-in Rectangle()
 // or Circle() with padding/frame modifiers risks coordinate mismatch —
 // the visual and mathematical shapes would disagree on position.
@@ -31,7 +31,7 @@ struct ShapeOutlineShape: Shape {
         }
     }
 
-    // MARK: - Square
+    // MARK: Square
 
     private func squarePath(in rect: CGRect) -> Path {
         let shapeRect = PathSampler.centeredSquareRect(in: rect)
@@ -40,7 +40,7 @@ struct ShapeOutlineShape: Shape {
         return path
     }
 
-    // MARK: - Circle
+    // MARK: Circle
 
     private func circlePath(in rect: CGRect) -> Path {
         let shapeRect = PathSampler.centeredCircleRect(in: rect)
@@ -49,7 +49,7 @@ struct ShapeOutlineShape: Shape {
         return path
     }
 
-    // MARK: - Generic Polygon
+    // MARK: Generic Polygon
 
     private func polygonPath(vertices: [CGPoint]) -> Path {
         var path = Path()

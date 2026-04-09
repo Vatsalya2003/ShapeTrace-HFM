@@ -8,14 +8,14 @@
 import Foundation
 internal import CoreGraphics
 
-// MARK: - Path Sampler
-// WHY a separate type: sampling is a preprocessing step done once per shape,
+// MARK: Path Sampler
+// sampling is a preprocessing step done once per shape,
 // not per frame. Separating it from GeometryEngine keeps the per-frame
 // code focused on fast lookups against the pre-computed sample array.
 
 enum PathSampler {
     
-    // MARK: - Public API
+    // MARK: Public API
     
     /// Returns evenly-spaced points along the shape's perimeter.
     /// Called once when a trial begins, not every frame.
@@ -34,12 +34,12 @@ enum PathSampler {
         }
     }
     
-    // MARK: - Square Sampling
+    // MARK: Square Sampling
     
     private static func sampleSquare(boundingRect: CGRect) -> [CGPoint] {
         let rect = centeredSquareRect(in: boundingRect)
         
-        // WHY this vertex order: top-left → top-right → bottom-right →
+        // top-left → top-right → bottom-right →
         // bottom-left → close. Clockwise winding matches UIKit's coordinate
         // system where Y increases downward. Path progress 0.0 starts at
         // top-left, 0.25 = top-right, 0.5 = bottom-right, 0.75 = bottom-left.
@@ -58,9 +58,9 @@ enum PathSampler {
             let edgeLength = hypot(end.x - start.x, end.y - start.y)
             let sampleCount = Int(edgeLength * GeometryConstants.pathSampleDensity)
             
-            // WHY exclude endpoint: next edge starts at the same point.
-            // Including it would create a duplicate sample at each corner,
-            // biasing nearest-point lookups toward vertices.
+            //next edge starts at the same point.
+            //Including it would create a duplicate sample at each corner,
+            //biasing nearest-point lookups toward vertices.
             for j in 0..<sampleCount {
                 let t = CGFloat(j) / CGFloat(sampleCount)
                 let x = start.x + t * (end.x - start.x)
@@ -72,7 +72,7 @@ enum PathSampler {
         return points
     }
     
-    // MARK: - Circle Sampling
+    // MARK: Circle Sampling
     
     private static func sampleCircle(boundingRect: CGRect) -> [CGPoint] {
         let rect = centeredCircleRect(in: boundingRect)
@@ -83,7 +83,6 @@ enum PathSampler {
         
         var points: [CGPoint] = []
         
-        // WHY start at angle 0 (3 o'clock) and go clockwise:
         // Matches standard trigonometric convention. Progress 0.0 = rightmost
         // point, 0.25 = bottom (Y-down in UIKit), 0.5 = left, 0.75 = top.
         for i in 0..<sampleCount {
@@ -96,7 +95,7 @@ enum PathSampler {
         return points
     }
     
-    // MARK: - Generic Polygon Sampling
+    // MARK: Generic Polygon Sampling
 
     /// Samples any closed polygon defined by ordered corner points.
     /// Reuses the same edge-walking logic as sampleSquare but generalized.
@@ -118,7 +117,7 @@ enum PathSampler {
         return points
     }
 
-    // MARK: - Triangle Vertices
+    // MARK: Triangle Vertices
 
     /// Equilateral triangle centered in bounds, apex at top.
     static func triangleVertices(in bounds: CGRect) -> [CGPoint] {
@@ -133,7 +132,7 @@ enum PathSampler {
         ]
     }
 
-    // MARK: - Rectangle Vertices
+    // MARK: Rectangle Vertices
 
     /// Vertical rectangle (portrait aspect ratio) centered in bounds.
     static func rectangleVertices(in bounds: CGRect) -> [CGPoint] {
@@ -150,7 +149,7 @@ enum PathSampler {
         ]
     }
 
-    // MARK: - Star Vertices
+    // MARK: Star Vertices
 
     /// 5-pointed star with 10 vertices (alternating outer and inner).
     static func starVertices(in bounds: CGRect) -> [CGPoint] {
@@ -173,7 +172,7 @@ enum PathSampler {
         return vertices
     }
 
-    // MARK: - Helpers
+    // MARK: Helpers
 
     /// Computes a centered square rect sized by GeometryConstants.squareSizeFraction.
     static func centeredSquareRect(in bounds: CGRect) -> CGRect {

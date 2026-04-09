@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-// MARK: - Content View
+// MARK: Content View
 // WHY state-driven routing: the ViewModel's TracingState enum is the single
 // source of truth for which screen is shown. No NavigationPath to manage,
 // no binding booleans, no state synchronization bugs. The view simply
@@ -26,7 +26,7 @@ struct ContentView: View {
                 TraceView(shape: shape)
                 
             case .processingResult:
-                // WHY explicit loading state: endTrial() is async (actor hop +
+                // Using explicit loading state: endTrial() is async (actor hop +
                 // metric computation). Without a loading indicator, the screen
                 // freezes momentarily — user thinks the app crashed.
                 ProgressView("Computing results...")
@@ -37,7 +37,7 @@ struct ContentView: View {
             }
         }
         .animation(.easeInOut(duration: 0.25), value: viewModel.state)
-        // WHY animation: smooth crossfade between screens instead of abrupt
+        // Using animation: smooth crossfade between screens instead of abrupt
         // cut. Gentle transitions are less disorienting for all users,
         // especially those with vestibular sensitivities.
     }

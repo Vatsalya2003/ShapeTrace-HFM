@@ -17,14 +17,11 @@ final class MockLoggingService: LoggingServiceProtocol, @unchecked Sendable {
     var recordedPoints: [TracePoint] = []
     var recordedVertexEvents: [VertexEvent] = []
     var endTrialCallCount = 0
-    var exportSessionCallCount = 0
-    
+
     // MARK: - Configurable Returns
-    
-    /// The TrialResult that endTrial() will return. Tests must set this.
+
     var stubbedTrialResult: TrialResult?
     var endTrialError: Error?
-    var stubbedExportURL: URL = URL(fileURLWithPath: "/tmp/mock-export.json")
     
     // MARK: - Protocol Conformance
     
@@ -49,8 +46,4 @@ final class MockLoggingService: LoggingServiceProtocol, @unchecked Sendable {
         return result
     }
     
-    func exportSession() async throws -> URL {
-        exportSessionCallCount += 1
-        return stubbedExportURL
-    }
 }

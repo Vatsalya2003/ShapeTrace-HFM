@@ -8,7 +8,7 @@
 import Foundation
 
 // MARK: HapticConstants
-// WHY nonisolated: constants must be accessible from any isolation context —
+// constants must be accessible from any isolation context —
 // @MainActor ViewModel, nonisolated actor, and the audio render thread.
 // Without nonisolated, SWIFT_DEFAULT_ACTOR_ISOLATION makes them @MainActor,
 // causing compiler errors when accessed from non-main-actor contexts.
@@ -74,16 +74,16 @@ nonisolated enum AudioConstants {
     //noticeable delay that breaks causality (feedback feels late).
     static let amplitudeAttackSeconds: Float = 0.008
     
-    // WHY 0.95: vertex swell reinforces haptic landmark. Near-max volume
+    // 0.95vertex swell reinforces haptic landmark. Near-max volume
     // creates a clear perceptual "ping" at corners.
     static let vertexAmplitude: Float = 0.95
 
-    // WHY 0.7: on-path volume — clearly audible confirmation that the
+    // on-path volume — clearly audible confirmation that the
     // user is tracing correctly. Higher than before (was 0.5) so the
     // tone is always present and guiding.
     static let onPathAmplitude: Float = 0.7
 
-    // WHY 0.9: off-path volume increases with deviation — louder = "wrong."
+    //0.9 off-path volume increases with deviation — louder = "wrong."
     // This maximum is reached at full deviation (80pt off path).
     // The rising volume acts as an auditory warning alongside haptic intensity.
     static let offPathMaxAmplitude: Float = 0.9

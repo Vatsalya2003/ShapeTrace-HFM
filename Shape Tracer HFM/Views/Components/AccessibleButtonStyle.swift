@@ -8,7 +8,7 @@
 import SwiftUI
 
 // MARK: - Accessible Button Style
-// WHY a shared style: enforces 44pt minimum tap target (Apple HIG)
+// Using a shared style: enforces 44pt minimum tap target (Apple HIG)
 // across all buttons without repeating frame/padding modifiers.
 // Also provides high-contrast colors for users with residual vision.
 

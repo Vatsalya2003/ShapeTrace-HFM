@@ -7,14 +7,14 @@
 
 import SwiftUI
 
-// MARK: - Trace View
+// MARK: Trace View
 
 struct TraceView: View {
     @Environment(TraceViewModel.self) var viewModel
     let shape: ShapeDescriptor
 
     var body: some View {
-        // WHY DirectTouchContainer: wraps the entire tracing screen with
+        // Using DirectTouchContainer: wraps the entire tracing screen with
         // UIAccessibilityTraits.allowsDirectInteraction. This is the only
         // reliable way to make VoiceOver pass continuous drag gestures through
         // to SwiftUI's DragGesture. Without it, VoiceOver intercepts single-finger
@@ -30,7 +30,7 @@ struct TraceView: View {
         }
         .task {
             await viewModel.prepareFeedbackEngines()
-            // WHY announce immediately: VoiceOver user lands on this screen
+            // Using announce immediately: VoiceOver user lands on this screen
             // and instantly knows what to do — no swiping to find a button.
             UIAccessibility.post(
                 notification: .announcement,
@@ -40,7 +40,7 @@ struct TraceView: View {
         .onDisappear {
             viewModel.tearDownEngines()
         }
-        // WHY hide status bar: prevents VoiceOver from focusing on
+        // Using hide status bar: prevents VoiceOver from focusing on
         // time/battery/network. The canvas becomes the only element.
         .ignoresSafeArea()
         .statusBarHidden(true)

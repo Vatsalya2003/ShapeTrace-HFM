@@ -7,8 +7,8 @@
 
 import SwiftUI
 
-// MARK: - App Entry Point (Composition Root)
-// WHY all services created here: this is the single place that decides
+// MARK: App Entry Point (Composition Root)
+// Using all services created here: this is the single place that decides
 // which implementations to use. Production: real services. Tests: mocks.
 // No other file in the app creates a service — they only receive protocols.
 // This prevents duplicate AVAudioSession activations and ensures one
@@ -17,7 +17,7 @@ import SwiftUI
 @main
 struct Shape_Tracer_HFMApp: App {
     
-    // WHY @State with @Observable: with @Observable (Swift 5.9+ / iOS 17+),
+    // Using @State with @Observable: with @Observable (Swift 5.9+ / iOS 17+),
     // @State replaces @StateObject. @State keeps the ViewModel alive across
     // view re-renders — same lifecycle guarantee, no Combine dependency.
     @State private var viewModel: TraceViewModel

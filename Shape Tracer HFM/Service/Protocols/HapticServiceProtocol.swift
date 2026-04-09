@@ -7,11 +7,11 @@
 
 import Foundation
 
-// MARK: - Haptic Service Protocol
-// WHY @MainActor: CHHapticEngine must be created and controlled from one
-// thread. Since the ViewModel is @MainActor and calls haptic methods in
-// response to touch events, constraining the protocol to @MainActor
-// eliminates accidental cross-thread calls without manual synchronization.
+//MARK: Haptic Service Protocol
+//using @MainActor: CHHapticEngine must be created and controlled from one
+//thread. Since the ViewModel is @MainActor and calls haptic methods in
+//response to touch events, constraining the protocol to @MainActor
+//eliminates accidental cross-thread calls without manual synchronization.
 
 @MainActor
 protocol HapticServiceProtocol: AnyObject {
