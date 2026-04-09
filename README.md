@@ -37,7 +37,7 @@ Accessibility as Every interactive element has `.accessibilityLabel`, `.accessib
 | Service implementations | 1.5 | CHHapticEngine lifecycle, AVAudioSourceNode render block, actor-based logging |
 | ViewModel & state machine | 1.0 | TracingState enum, finger event handling, batch point flushing |
 | Views & accessibility | 1.5 | 7 SwiftUI views, 26+ accessibility attributes, DirectTouchContainer |
-| Unit tests | 0.5 | 40 tests across geometry, ViewModel, and path sampling |
+| Unit tests | 0.5 | 19 tests across geometry, ViewModel, and path sampling |
 | Bug fixes & polish | 1.0 | Closed-path progress wrapping, Swift 6 concurrency fixes, VoiceOver tracing |
 | README & submission | 0.5 | This document |
 | **Total** | **~8 hours** | |
