@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(grep -r \"SWIFT_VERSION\" *.xcodeproj/project.pbxproj)",
+      "Bash(grep -E \"SWIFT_DEFAULT_ACTOR|SWIFT_APPROACHABLE|SWIFT_UPCOMING|SWIFT_STRICT\" *.xcodeproj/project.pbxproj)",
+      "Bash(grep \"IPHONEOS_DEPLOYMENT_TARGET\" *.xcodeproj/project.pbxproj)",
+      "Bash(xcrun swift:*)",
+      "Bash(xcodebuild test:*)",
+      "Bash(xcodebuild build:*)",
+      "Bash(find \"Shape Tracer HFM\" -name \"*.swift\" -exec cat {} +)",
+      "Bash(find \"Shape Tracer HFM/Shape Tracer HFM\" -name \"*.swift\" -exec cat {} +)",
+      "Bash(find \"Shape Tracer HFM/Shape Tracer HFMTests\" -name \"*.swift\" -exec cat {} +)"
+    ]
+  }
+}
